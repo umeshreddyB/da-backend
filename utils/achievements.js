@@ -7,7 +7,7 @@ export const ACHIEVEMENTS = [
   { id: 'halfway', title: 'Halfway Through', description: 'Complete half the study plan' },
   { id: 'phase_master', title: 'Phase Master', description: 'Complete an entire phase' },
   { id: 'days_100', title: '100 Days Completed', description: 'Complete 100 study days' },
-  { id: 'champion', title: 'System Design Champion', description: 'Complete the full study plan' },
+  { id: 'champion', title: 'Applied AI Foundation', description: 'Complete the full 24-week study plan' },
 ];
 
 export function checkAchievements({ allDays, dayDone, dayActivity, achievements, phases, totalPlanDays }) {

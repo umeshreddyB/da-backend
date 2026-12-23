@@ -1,18 +1,15 @@
 import '../config/env.js';
 import { connectDB } from '../config/db.js';
-import StudyPlan from '../models/StudyPlan.js';
-import { PLAN, PHASES } from './planData.js';
+import { buildDsPlanDocument, ensureStudyPlan } from './dsPlan.js';
+import { resetSyllabusProgress } from './resetSyllabusProgress.js';
 
 async function reseed() {
   await connectDB();
-
-  await StudyPlan.findOneAndUpdate(
-    { version: 1 },
-    { version: 1, phases: PHASES, weeks: PLAN },
-    { upsert: true, new: true }
-  );
-
-  console.log(`Study plan reseeded: ${PLAN.length} weeks, ${PLAN.reduce((n, w) => n + w.days.length, 0)} days`);
+  await ensureStudyPlan();
+  await resetSyllabusProgress();
+  const doc = buildDsPlanDocument();
+  const dayCount = doc.weeks.reduce((n, week) => n + week.days.length, 0);
+  console.log(`Study plan reseeded: ${doc.weeks.length} weeks, ${dayCount} days`);
   process.exit(0);
 }
 

@@ -6,6 +6,7 @@ import express from 'express';
 import cors from 'cors';
 import { connectDB } from './config/db.js';
 import { ensureStudyPlan } from './seed/dsPlan.js';
+import { resetSyllabusProgress } from './seed/resetSyllabusProgress.js';
 import { syncUserIndexes } from './config/syncIndexes.js';
 import authRoutes from './routes/auth.js';
 import planRoutes from './routes/plan.js';
@@ -62,6 +63,7 @@ app.use(errorHandler);
 connectDB()
   .then(async () => {
     await ensureStudyPlan();
+    await resetSyllabusProgress();
     await syncUserIndexes();
     app.listen(PORT, '0.0.0.0', () => {
       console.log(`Server running on port ${PORT} (${process.env.NODE_ENV || 'development'})`);

@@ -98,7 +98,7 @@ const userProgressSchema = new mongoose.Schema(
     settings: {
       darkMode: { type: Boolean, default: false },
       planStartDate: { type: String },
-      planVersion: { type: Number, default: 1 },
+      planVersion: { type: Number, default: 3 },
     },
     skillMap: {
       topics: { type: mongoose.Schema.Types.Mixed, default: {} },

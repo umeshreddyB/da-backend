@@ -1,4 +1,4 @@
-# System Design Study Plan — Backend
+# Data Science Study Plan — Backend
 
 Express + MongoDB API for the study plan tracker: phone auth, progress, analytics, knowledge notes (summary + per-task subtopics), and file uploads.
 
@@ -22,7 +22,7 @@ Express + MongoDB API for the study plan tracker: phone auth, progress, analytic
 npm ci
 cp .env.example .env
 # Edit .env with your MongoDB URI and secrets
-npm run seed   # load the 120-day study plan (run once)
+npm run seed   # load the 24-week study plan (run once)
 npm run dev
 ```
 

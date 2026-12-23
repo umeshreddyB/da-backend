@@ -41,7 +41,10 @@ router.post('/register', async (req, res) => {
     }
 
     const user = await User.create({ name: name.trim(), phone: normalizedPhone });
-    await UserProgress.create({ userId: user._id });
+    await UserProgress.create({
+      userId: user._id,
+      settings: { planStartDate: '2027-01-04', planVersion: 3 },
+    });
 
     const token = signToken(user._id);
     res.status(201).json({ token, user: userResponse(user) });

@@ -2,7 +2,7 @@ import {
   addDays, parseISO, startOfDay, format, isSunday, isSameDay,
 } from 'date-fns';
 
-export const PLAN_START_DATE = '2026-06-15';
+export const PLAN_START_DATE = '2027-01-04';
 
 export function computePlanStartDate() {
   return startOfDay(parseISO(PLAN_START_DATE));
